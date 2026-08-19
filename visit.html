@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Tour | Brighton International Academy, Dubai</title>
+<meta name="description" content="Book a personal tour of Brighton International Academy in Dubai — meet our teachers, explore our campus, and see the school firsthand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A47;--ink-2:#16324F;--sand:#F7F4EC;--sand-2:#EFE9DA;
+    --gold:#C69A4E;--gold-2:#A97F39;--teal:#146661;--teal-2:#0F4B47;
+    --text:#1C2430;--text-soft:#4A5567;--white:#FFFFFF;--line:rgba(14,42,71,0.12);
+    --radius:4px;--shadow:0 20px 50px -25px rgba(14,42,71,0.35);
+    --serif:"Fraunces",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--sans);color:var(--text);background:var(--sand);-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  h1,h2,h3,h4{font-family:var(--serif);margin:0;font-weight:600;color:var(--ink);}
+  p{margin:0;line-height:1.65;color:var(--text-soft);}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important;}html{scroll-behavior:auto;}}
+
+  .utility-bar{background:var(--ink);color:rgba(255,255,255,0.75);font-size:13px;}
+  .utility-bar .wrap{display:flex;justify-content:space-between;align-items:center;padding:8px 32px;flex-wrap:wrap;gap:6px;}
+  .utility-bar a{color:rgba(255,255,255,0.85);}
+  .utility-bar a:hover{color:var(--gold);}
+  .utility-links{display:flex;gap:20px;}
+
+  header.site-header{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--line);}
+  .nav-row{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;max-width:1240px;margin:0 auto;gap:24px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{width:38px;height:38px;flex:none;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text strong{font-family:var(--serif);font-size:19px;color:var(--ink);}
+  .brand-text span{font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-2);font-weight:600;}
+  nav.primary-nav{display:flex;gap:30px;align-items:center;}
+  nav.primary-nav > ul{display:flex;gap:30px;}
+  nav.primary-nav a.nav-link{font-size:14.5px;font-weight:500;color:var(--ink-2);padding:6px 0;border-bottom:2px solid transparent;}
+  nav.primary-nav a.nav-link.current{border-color:var(--gold);color:var(--ink);}
+  nav.primary-nav a.nav-link:hover{border-color:var(--gold);color:var(--ink);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:var(--radius);font-size:14px;font-weight:600;letter-spacing:.3px;border:1px solid transparent;cursor:pointer;}
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{background:var(--gold-2);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-outline:hover{background:var(--ink);color:var(--white);}
+  .btn-ghost-light{border-color:rgba(255,255,255,.5);color:var(--white);}
+  .btn-ghost-light:hover{background:rgba(255,255,255,.12);}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:6px;}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;}
+  @media (max-width:980px){nav.primary-nav > ul{display:none;}.nav-cta .btn-outline{display:none;}.menu-toggle{display:block;}}
+
+  .mobile-drawer{display:none;position:fixed;inset:0;background:rgba(14,42,71,.55);z-index:200;}
+  .mobile-drawer.open{display:block;}
+  .drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(320px,84%);background:var(--white);padding:24px;overflow-y:auto;}
+  .drawer-panel .drawer-close{float:right;background:none;border:0;font-size:22px;cursor:pointer;}
+  .drawer-panel ul{margin-top:40px;display:flex;flex-direction:column;gap:2px;}
+  .drawer-panel a{display:block;padding:12px 4px;font-size:15.5px;border-bottom:1px solid var(--line);color:var(--ink-2);}
+
+  .stripe-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;}
+  .stripe{position:absolute;left:-10%;width:130%;height:34px;transform:rotate(-7deg);mix-blend-mode:screen;opacity:.85;}
+  .stripe.s-gold{background:var(--gold);}
+  .stripe.s-teal{background:var(--teal);opacity:.65;}
+  .stripe.s-ink{background:var(--ink-2);opacity:.55;}
+
+  .stage-hero{position:relative;color:var(--white);min-height:64vh;display:flex;align-items:flex-end;overflow:hidden;
+    background:linear-gradient(180deg, rgba(14,42,71,.3) 0%, rgba(11,25,42,.55) 55%, rgba(9,20,34,.88) 100%),
+      url('https://images.unsplash.com/photo-1782958995190-75701221aab4?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;}
+  .stage-hero .stripe-field{z-index:1;}
+  .stage-hero .stripe.s-gold{top:8%;height:20px;}
+  .stage-hero .stripe.s-teal{top:11%;height:13px;}
+  .stage-hero .stripe.s-ink{top:13.8%;height:7px;}
+  .stage-hero-inner{position:relative;z-index:3;padding:70px 32px 56px;max-width:1240px;margin:0 auto;width:100%;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);}
+  .stage-hero h1{color:var(--white);font-weight:500;font-size:clamp(34px,5.5vw,58px);line-height:1.05;max-width:700px;}
+  .stage-hero .sub{margin-top:16px;max-width:520px;font-size:16px;color:rgba(255,255,255,.85);}
+  .hero-actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+
+  /* ===== Tour request form ===== */
+  .tour-form-section{background:var(--sand-2);}
+  .tour-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .tour-form{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:36px;box-shadow:var(--shadow);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-field{margin-bottom:16px;}
+  .form-field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  .form-field input, .form-field select, .form-field textarea{
+    width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:4px;
+    font-family:var(--sans);font-size:14.5px;color:var(--text);background:var(--white);
+  }
+  .form-field textarea{resize:vertical;min-height:90px;}
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .form-note{font-size:12px;color:var(--text-soft);margin-top:14px;font-style:italic;}
+
+  /* ===== Multi-step form ===== */
+  .form-intro-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start;}
+  @media (max-width:860px){.form-intro-grid{grid-template-columns:1fr;}}
+  .form-intro p{font-size:15px;margin-bottom:16px;}
+  .visit-list{display:grid;gap:12px;margin-top:8px;}
+  .visit-list li{
+    display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text);
+  }
+  .visit-list li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold-2);}
+  .step-progress{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+  .step-progress .dot{
+    width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:14px;font-weight:600;
+    background:var(--sand-2);color:var(--text-soft);border:2px solid var(--line);
+  }
+  .step-progress .dot.active{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+  .step-progress .label{font-size:13.5px;font-weight:600;color:var(--text-soft);}
+  .step-progress .label.active{color:var(--ink);}
+  .step-progress .line{flex:1;height:2px;background:var(--line);}
+  .form-step{display:none;}
+  .form-step.active{display:block;}
+
+  .facts-strip{background:var(--ink);color:var(--white);border-top:1px solid rgba(255,255,255,.12);}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto;}
+  .facts-grid > div{padding:24px 32px;border-left:1px solid rgba(255,255,255,.12);}
+  .facts-grid > div:first-child{border-left:none;}
+  .facts-grid .num{font-family:var(--serif);font-size:24px;color:var(--gold);}
+  .facts-grid .lbl{font-size:12px;color:rgba(255,255,255,.65);margin-top:4px;}
+  @media (max-width:900px){.facts-grid{grid-template-columns:repeat(2,1fr);}.facts-grid > div:nth-child(3){border-left:none;}}
+
+  section{padding:88px 0;}
+  .section-alt{background:var(--white);}
+  .breadcrumb{font-size:13px;color:var(--text-soft);margin-bottom:10px;}
+  .breadcrumb a{color:var(--teal);font-weight:600;}
+
+  .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:84px;}
+  .feature-row:last-child{margin-bottom:0;}
+  .feature-row.reverse .feature-media{order:2;}
+  .feature-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .feature-media img{width:100%;height:360px;object-fit:cover;display:block;}
+  .feature-media .stripe-field .stripe{height:14px;}
+  .feature-media .stripe.s-gold{top:14%;}
+  .feature-media .stripe.s-teal{top:19%;height:9px;}
+  .feature-media .stripe.s-ink{top:23%;height:5px;}
+  .feature-text .kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px;display:block;}
+  .feature-text h3{font-size:26px;line-height:1.22;margin-bottom:14px;}
+  .feature-text p{font-size:15.5px;margin-bottom:12px;}
+  @media (max-width:860px){.feature-row,.feature-row.reverse{grid-template-columns:1fr;gap:32px;}.feature-row.reverse .feature-media{order:0;}.feature-media img{height:280px;}}
+
+  .gallery-band{position:relative;height:400px;overflow:hidden;}
+  .gallery-band img{width:100%;height:100%;object-fit:cover;}
+  .gallery-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,42,71,0) 50%, rgba(10,22,38,.82) 100%);}
+  .gallery-cap{position:absolute;left:0;right:0;bottom:0;padding:32px;z-index:1;}
+  .gallery-cap h4{color:var(--white);font-size:19px;}
+
+  .other-stages{background:var(--sand-2);}
+  .other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .next-steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:900px){.next-steps-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.next-steps-grid{grid-template-columns:1fr;}}
+  .other-card{position:relative;border-radius:6px;overflow:hidden;height:170px;}
+  .other-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .other-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(14,42,71,0) 45%, rgba(10,22,38,.82) 100%);}
+  .other-card .body{position:absolute;left:0;right:0;bottom:0;padding:16px;z-index:1;}
+  .other-card .age{font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.8);}
+  .other-card h5{color:var(--white);font-size:16px;margin-top:4px;font-family:var(--serif);}
+  @media (max-width:760px){.other-grid{grid-template-columns:1fr;}}
+
+  .cta-band{background:linear-gradient(120deg, var(--ink) 0%, var(--ink-2) 100%);color:var(--white);text-align:center;padding:80px 0;}
+  .cta-band h2{color:var(--white);font-size:clamp(24px,3.6vw,36px);max-width:600px;margin:0 auto 16px;}
+  .cta-band p{color:rgba(255,255,255,.75);max-width:480px;margin:0 auto 28px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 26px;font-size:14px;}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:20px;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.12);margin-top:24px;}
+  .foot-brand{display:flex;align-items:center;gap:10px;}
+  .foot-brand strong{font-family:var(--serif);color:var(--white);font-size:18px;}
+
+  .edit-note{background:#FFF7E6;border-bottom:1px dashed #C69A4E;color:#7A5A1E;font-size:12.5px;text-align:center;padding:8px 16px;}
+</style>
+</head>
+<body>
+
+<div class="edit-note">Draft page — photos and copy are placeholders for Brighton to review and replace with real school content.</div>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <div class="utility-links">
+      <a href="tel:+97140000000">Admissions: +971 4 000 0000</a>
+      <a href="mailto:admissions@brightonacademy.ae">admissions@brightonacademy.ae</a>
+    </div>
+    <div class="utility-links">
+      <a href="index.html#apply">Apply</a>
+      <a href="index.html#visit">Book a Visit</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-row">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="#C69A4E" stroke-width="2"/>
+        <path d="M24 6 L27 21 L42 24 L27 27 L24 42 L21 27 L6 24 L21 21 Z" fill="#0E2A47"/>
+        <circle cx="24" cy="24" r="3.2" fill="#C69A4E"/>
+      </svg>
+      <span class="brand-text"><strong>Brighton</strong><span>International Academy</span></span>
+    </a>
+    <nav class="primary-nav">
+      <ul>
+        <li><a class="nav-link" href="index.html#about">About</a></li>
+        <li><a class="nav-link current" href="index.html#stages">Academics</a></li>
+        <li><a class="nav-link" href="index.html#curriculum">Curriculum</a></li>
+        <li><a class="nav-link" href="index.html#programs">Programs &amp; CCAs</a></li>
+        <li><a class="nav-link" href="index.html#fees">Fees</a></li>
+        <li><a class="nav-link" href="index.html#faq">FAQs</a></li>
+        <li><a class="nav-link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="index.html#visit" class="btn btn-outline">Book a Tour</a>
+      <a href="index.html#apply" class="btn btn-gold">Apply Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#stages">Academics</a></li>
+      <li><a href="index.html#curriculum">Curriculum</a></li>
+      <li><a href="index.html#programs">Programs &amp; CCAs</a></li>
+      <li><a href="index.html#fees">Fees</a></li>
+      <li><a href="index.html#faq">FAQs</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+  <section class="stage-hero" style="padding:0;">
+    <div class="stripe-field" aria-hidden="true"><span class="stripe s-gold"></span><span class="stripe s-teal"></span><span class="stripe s-ink"></span></div>
+    <div class="stage-hero-inner">
+      <span class="eyebrow">Visit Brighton</span>
+      <h1>Book a personal tour</h1>
+      <p class="sub">The best way to understand Brighton is to walk through it. Meet our teachers, see real classrooms in session, and get every question answered in person — or on a live virtual tour if you're not yet in Dubai.</p>
+      <div class="hero-actions">
+        <a href="#request-tour" class="btn btn-gold">Request a Tour Below</a>
+        <a href="apply.html" class="btn btn-ghost-light">Ready to Apply Instead?</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts-strip">
+    <div class="facts-grid">
+      <div><div class="num">60–90</div><div class="lbl">Minutes Per Tour</div></div>
+      <div><div class="num">2</div><div class="lbl">Formats: In-Person or Virtual</div></div>
+      <div><div class="num">Mon–Fri</div><div class="lbl">By Appointment</div></div>
+      <div><div class="num">1:1</div><div class="lbl">Private Family Tours</div></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Book a Tour</div>
+
+      <div class="feature-row">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1587323655395-b1c77a12c89a?auto=format&fit=crop&w=1000&q=80" alt="Teacher walking a family through the classroom">
+          <div class="stripe-field" aria-hidden="true"><span class="stripe s-gold"></span><span class="stripe s-teal"></span><span class="stripe s-ink"></span></div>
+        </div>
+        <div class="feature-text">
+          <span class="kicker">What to Expect</span>
+          <h3>A real look inside, not a scripted showcase</h3>
+          <p>Your tour is led by a member of our admissions team and, wherever possible, a current Brighton parent. You'll walk through active classrooms across the stage your child would join, see our facilities in daily use, and have time set aside just for your questions.</p>
+          <p>Tours typically run 60–90 minutes depending on how many stages you'd like to see.</p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1758518729058-b158e71c5a9b?auto=format&fit=crop&w=1000&q=80" alt="Admissions team member">
+          <div class="stripe-field" aria-hidden="true"><span class="stripe s-gold"></span><span class="stripe s-teal"></span><span class="stripe s-ink"></span></div>
+        </div>
+        <div class="feature-text">
+          <span class="kicker">Meet Our Admissions Team</span>
+          <h3>One point of contact, from first enquiry to enrolment</h3>
+          <p>You'll be paired with a dedicated admissions counsellor who stays with your family throughout the process — the same person who leads your tour is who you'll speak to about curriculum fit, fees, and next steps.</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1782958995190-75701221aab4?auto=format&fit=crop&w=1000&q=80" alt="Brighton campus facilities">
+          <div class="stripe-field" aria-hidden="true"><span class="stripe s-gold"></span><span class="stripe s-teal"></span><span class="stripe s-ink"></span></div>
+        </div>
+        <div class="feature-text">
+          <span class="kicker">Every Stage, One Campus</span>
+          <h3>See exactly where your child would spend their day</h3>
+          <p>Whether you're touring for Early Years or Sixth Form, we'll tailor the route to the classrooms, labs and facilities most relevant to your child's age — with time to peek into other stages too, since most families end up with more than one child here.</p>
+          <p><a href="index.html#stages" style="color:var(--teal);font-weight:600;">See all four stages →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour-form-section" id="request-tour">
+    <div class="wrap">
+      <div class="form-intro-grid">
+        <div class="form-intro">
+          <p>Thank you for your interest in Brighton International Academy. We're a personalised international school in Dubai, offering the British Curriculum, IB and AP pathways alongside a warm, globally-minded community — and we'd love to connect and share more about what makes Brighton the right fit for your family.</p>
+          <p>Brighton students come from <strong style="color:var(--ink);">65+ nationalities</strong>, which is exactly why we build a curriculum flexible enough to meet every child where they are. Our Arabic, French, Mandarin and Spanish language options give students early exposure to the multicultural community around them from their very first year.</p>
+          <h3 style="font-size:18px;margin:28px 0 14px;">During your campus visit, you'll:</h3>
+          <ul class="visit-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> See our classrooms, facilities and campus through a personal tour led by our admissions team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Learn about school life, culture, and what makes Brighton's approach different</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Discover our co-curricular activities, sports and language programmes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Get guidance on relocating to and settling into life in Dubai</li>
+          </ul>
+        </div>
+
+        <form class="tour-form" id="tourForm" action="mailto:admissions@brightonacademy.ae" method="post" enctype="text/plain">
+          <div class="step-progress">
+            <div class="dot active" id="dot1">1</div>
+            <span class="label active" id="label1">Parent Info</span>
+            <div class="line"></div>
+            <div class="dot" id="dot2">2</div>
+            <span class="label" id="label2">Child Info</span>
+          </div>
+
+          <div class="form-step active" id="step1">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="title">Title</label>
+                <select id="title" name="Title">
+                  <option>Mr</option><option>Mrs</option><option>Ms</option><option>Dr</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="relation">Relation to Child</label>
+                <select id="relation" name="Relation to Child">
+                  <option>Parent</option><option>Guardian</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="pFirst">First Name</label>
+                <input type="text" id="pFirst" name="Parent First Name" required>
+              </div>
+              <div class="form-field">
+                <label for="pLast">Last Name</label>
+                <input type="text" id="pLast" name="Parent Last Name" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="Email" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="Phone" placeholder="+971 5X XXX XXXX" required>
+            </div>
+            <div class="form-field">
+              <label for="country">Country of Residence</label>
+              <input type="text" id="country" name="Country of Residence" placeholder="e.g. United Arab Emirates">
+            </div>
+            <button type="button" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px;" onclick="goToStep(2)">Next Step</button>
+          </div>
+
+          <div class="form-step" id="step2">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="childName">Child's Name</label>
+                <input type="text" id="childName" name="Child Name" required>
+              </div>
+              <div class="form-field">
+                <label for="childAge">Child's Age</label>
+                <input type="text" id="childAge" name="Child Age" placeholder="e.g. 6" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="stage">Stage of Interest</label>
+                <select id="stage" name="Stage of Interest">
+                  <option>Early Years (Ages 3–5)</option>
+                  <option>Primary School (Ages 5–11)</option>
+                  <option>Secondary School (Ages 11–16)</option>
+                  <option>Sixth Form (Ages 16–18)</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="format">Preferred Format</label>
+                <select id="format" name="Preferred Format">
+                  <option>In-Person Tour</option>
+                  <option>Virtual Tour</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="heard">How did you hear about us?</label>
+              <select id="heard" name="How Did You Hear About Us">
+                <option>Google Search</option><option>Social Media</option><option>Friend or Family</option><option>Relocation Agent</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="message">Comments</label>
+              <textarea id="message" name="Message" placeholder="Preferred dates, specific questions, siblings applying, etc."></textarea>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <button type="button" class="btn btn-outline" style="flex:1;justify-content:center;" onclick="goToStep(1)">Back</button>
+              <button type="submit" class="btn btn-gold" style="flex:2;justify-content:center;">Send Tour Request</button>
+            </div>
+          </div>
+          <p class="form-note">This form opens your email app with the details pre-filled — you'll need to hit send from there. Prefer WhatsApp? <a href="https://wa.me/97140000000" style="color:var(--teal);font-weight:600;">Message us directly</a> instead.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="other-stages">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin-bottom:24px;text-align:center;">Next steps in your admissions journey</h2>
+      <div class="next-steps-grid">
+        <a class="other-card" href="apply.html">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=500&q=80" alt="Apply Online">
+          <div class="body"><h5>Apply Online</h5></div>
+        </a>
+        <a class="other-card" href="index.html#curriculum">
+          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=500&q=80" alt="Explore Curriculum">
+          <div class="body"><h5>Explore Curriculum</h5></div>
+        </a>
+        <a class="other-card" href="#request-tour">
+          <img src="https://images.unsplash.com/photo-1782958995190-75701221aab4?auto=format&fit=crop&w=500&q=80" alt="Book a Virtual Tour">
+          <div class="body"><h5>Book a Virtual Tour</h5></div>
+        </a>
+        <a class="other-card" href="index.html#fees">
+          <img src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?auto=format&fit=crop&w=500&q=80" alt="School Fees">
+          <div class="body"><h5>School Fees</h5></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" style="padding:0;">
+    <div class="wrap" style="padding:76px 32px;">
+      <h2>Ready to take the next step?</h2>
+      <p>If you've already visited — or already know Brighton is right for your family — you can start your application anytime.</p>
+      <div class="cta-actions">
+        <a href="apply.html" class="btn btn-gold">Start Your Application</a>
+        <a href="index.html" class="btn btn-ghost-light">Back to Home</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 48 48" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="#C69A4E" stroke-width="2"/>
+        <path d="M24 6 L27 21 L42 24 L27 27 L24 42 L21 27 L6 24 L21 21 Z" fill="#F7F4EC"/>
+        <circle cx="24" cy="24" r="3.2" fill="#C69A4E"/>
+      </svg>
+      <strong>Brighton International Academy</strong>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Brighton International Academy. Draft site — placeholder content.</span>
+      <span><a href="index.html">Back to Home</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerClose = document.getElementById('drawerClose');
+  menuToggle?.addEventListener('click', () => drawer.classList.add('open'));
+  drawerClose?.addEventListener('click', () => drawer.classList.remove('open'));
+  drawer?.addEventListener('click', (e) => { if(e.target === drawer) drawer.classList.remove('open'); });
+  const header = document.querySelector('.site-header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 10 ? '0 8px 24px -18px rgba(14,42,71,0.4)' : 'none';
+  });
+
+  // Multi-step tour form
+  function goToStep(stepNum) {
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + stepNum).classList.add('active');
+    for (let i = 1; i <= 2; i++) {
+      const dot = document.getElementById('dot' + i);
+      const label = document.getElementById('label' + i);
+      if (i <= stepNum) { dot.classList.add('active'); label.classList.add('active'); }
+      else { dot.classList.remove('active'); label.classList.remove('active'); }
+    }
+  }
+</script>
+
+</body>
+</html>

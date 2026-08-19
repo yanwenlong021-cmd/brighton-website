@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brighton International Academy | International School in Dubai, UAE</title>
+<meta name="description" content="Brighton International Academy is an international school in Dubai for ages 3–18, offering the British Curriculum, IB Diploma Programme and Advanced Placement pathways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A47;
+    --ink-2:#16324F;
+    --sand:#F7F4EC;
+    --sand-2:#EFE9DA;
+    --gold:#C69A4E;
+    --gold-2:#A97F39;
+    --teal:#146661;
+    --teal-2:#0F4B47;
+    --text:#1C2430;
+    --text-soft:#4A5567;
+    --white:#FFFFFF;
+    --line: rgba(14,42,71,0.12);
+    --radius: 4px;
+    --shadow: 0 20px 50px -25px rgba(14,42,71,0.35);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--text);
+    background:var(--sand);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  h1,h2,h3,h4{font-family:var(--serif);margin:0;font-weight:600;color:var(--ink);}
+  p{margin:0;line-height:1.65;color:var(--text-soft);}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===== Top utility bar ===== */
+  .utility-bar{
+    background:var(--ink);
+    color:rgba(255,255,255,0.75);
+    font-size:13px;
+  }
+  .utility-bar .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:8px 32px;flex-wrap:wrap;gap:6px;
+  }
+  .utility-bar a{color:rgba(255,255,255,0.85);}
+  .utility-bar a:hover{color:var(--gold);}
+  .utility-links{display:flex;gap:20px;}
+
+  /* ===== Nav ===== */
+  header.site-header{
+    position:sticky;top:0;z-index:100;
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 32px;max-width:1240px;margin:0 auto;
+    gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{width:38px;height:38px;flex:none;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text strong{font-family:var(--serif);font-size:19px;color:var(--ink);letter-spacing:0.2px;}
+  .brand-text span{font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-2);font-weight:600;}
+
+  nav.primary-nav{display:flex;gap:30px;align-items:center;}
+  nav.primary-nav > ul{display:flex;gap:30px;}
+  nav.primary-nav a.nav-link{
+    font-size:14.5px;font-weight:500;color:var(--ink-2);
+    padding:6px 0;border-bottom:2px solid transparent;
+  }
+  nav.primary-nav a.nav-link:hover{border-color:var(--gold);color:var(--ink);}
+
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:var(--radius);
+    font-size:14px;font-weight:600;letter-spacing:0.3px;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{background:var(--gold-2);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-outline:hover{background:var(--ink);color:var(--white);}
+  .btn-ghost-light{border-color:rgba(255,255,255,0.5);color:var(--white);}
+  .btn-ghost-light:hover{background:rgba(255,255,255,0.12);}
+
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:6px;}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;}
+
+  @media (max-width:980px){
+    nav.primary-nav > ul{display:none;}
+    .nav-cta .btn-outline{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* mobile drawer */
+  .mobile-drawer{
+    display:none;
+    position:fixed;inset:0;background:rgba(14,42,71,0.55);
+    z-index:200;
+  }
+  .mobile-drawer.open{display:block;}
+  .drawer-panel{
+    position:absolute;right:0;top:0;bottom:0;width:min(320px,84%);
+    background:var(--white);padding:24px;overflow-y:auto;
+  }
+  .drawer-panel .drawer-close{float:right;background:none;border:0;font-size:22px;cursor:pointer;}
+  .drawer-panel ul{margin-top:40px;display:flex;flex-direction:column;gap:2px;}
+  .drawer-panel a{display:block;padding:12px 4px;font-size:15.5px;border-bottom:1px solid var(--line);color:var(--ink-2);}
+
+  /* ===== Diagonal stripe overlay (signature motif) ===== */
+  .stripe-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;}
+  .stripe{
+    position:absolute;left:-10%;width:130%;height:34px;
+    transform:rotate(-7deg);mix-blend-mode:screen;opacity:0.85;
+  }
+  .stripe.s-gold{background:var(--gold);}
+  .stripe.s-teal{background:var(--teal);opacity:0.65;}
+  .stripe.s-ink{background:var(--ink-2);opacity:0.55;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;color:var(--white);
+    min-height:88vh;display:flex;align-items:flex-end;
+    overflow:hidden;
+    background:linear-gradient(180deg, rgba(14,42,71,0.35) 0%, rgba(11,25,42,0.55) 55%, rgba(9,20,34,0.88) 100%),
+      url('https://images.unsplash.com/photo-1607013407627-6ee814329547?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+  }
+  .hero .stripe-field{z-index:1;}
+  .hero .stripe.s-gold{top:6%;height:22px;}
+  .hero .stripe.s-teal{top:9.5%;height:14px;}
+  .hero .stripe.s-ink{top:12.5%;height:8px;}
+  .hero-inner{position:relative;z-index:3;}
+  .hero-inner{padding:80px 0 64px;max-width:1240px;margin:0 auto;width:100%;padding-left:32px;padding-right:32px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);}
+  .hero h1{
+    color:var(--white);font-weight:500;
+    font-size:clamp(38px,6vw,72px);line-height:1.04;
+    max-width:820px;letter-spacing:-0.5px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero-sub{
+    margin-top:22px;max-width:560px;font-size:17px;
+    color:rgba(255,255,255,0.82);
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+
+  /* quick facts strip */
+  .facts-strip{
+    background:var(--ink);color:var(--white);
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  .facts-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    max-width:1240px;margin:0 auto;
+  }
+  .facts-grid > div{
+    padding:26px 32px;border-left:1px solid rgba(255,255,255,0.12);
+  }
+  .facts-grid > div:first-child{border-left:none;}
+  .facts-grid .num{font-family:var(--serif);font-size:28px;color:var(--gold);}
+  .facts-grid .lbl{font-size:12.5px;color:rgba(255,255,255,0.65);margin-top:4px;letter-spacing:0.3px;}
+  @media (max-width:900px){
+    .facts-grid{grid-template-columns:repeat(2,1fr);}
+    .facts-grid > div:nth-child(3){border-left:none;}
+  }
+
+  /* ===== Section scaffolding ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:680px;margin-bottom:52px;}
+  .section-head .eyebrow{color:var(--gold-2);}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-0.3px;}
+  .section-head p{margin-top:16px;font-size:16.5px;}
+  .section-alt{background:var(--white);}
+
+  /* ===== Stage cards (age groups) — photo version ===== */
+  .stage-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .stage-card{
+    display:block;position:relative;border-radius:6px;overflow:hidden;
+    height:420px;box-shadow:var(--shadow);cursor:pointer;
+  }
+  .stage-card img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .stage-card:hover img{transform:scale(1.05);}
+  .stage-card::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(14,42,71,0) 40%, rgba(10,22,38,0.88) 100%);
+  }
+  .stage-card .card-content{
+    position:absolute;left:0;right:0;bottom:0;padding:24px;z-index:2;
+  }
+  .stage-card .age{
+    font-family:var(--mono);font-size:12px;color:rgba(255,255,255,0.85);
+    letter-spacing:0.5px;display:block;margin-bottom:6px;
+  }
+  .stage-card h3{color:var(--white);font-size:23px;margin-bottom:16px;}
+  .stage-card .go{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--gold);color:var(--ink);
+    padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:0.6px;
+    text-transform:uppercase;border-radius:2px;
+  }
+  .stage-card .go:hover{background:var(--white);}
+  @media (max-width:900px){.stage-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.stage-grid{grid-template-columns:1fr;}}
+
+  /* ===== Why us feature rows ===== */
+  .feature-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+    margin-bottom:88px;
+  }
+  .feature-row:last-child{margin-bottom:0;}
+  .feature-row.reverse .feature-media{order:2;}
+  .feature-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .feature-media img{border-radius:var(--radius);width:100%;height:360px;object-fit:cover;display:block;}
+  .feature-media .stripe-field .stripe{height:16px;}
+  .feature-media .stripe.s-gold{top:14%;}
+  .feature-media .stripe.s-teal{top:19%;height:10px;}
+  .feature-media .stripe.s-ink{top:23%;height:6px;}
+  .feature-media .tag{
+    position:absolute;bottom:-18px;left:-18px;
+    background:var(--gold);color:var(--ink);
+    padding:14px 18px;font-family:var(--serif);font-size:14px;font-weight:600;
+    box-shadow:var(--shadow);max-width:200px;line-height:1.3;
+  }
+  .feature-text .kicker{
+    font-size:12.5px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--teal);font-weight:600;margin-bottom:14px;display:block;
+  }
+  .feature-text h3{font-size:28px;line-height:1.2;margin-bottom:16px;}
+  .feature-text p{font-size:15.5px;}
+  @media (max-width:860px){
+    .feature-row, .feature-row.reverse{grid-template-columns:1fr;gap:36px;}
+    .feature-row.reverse .feature-media{order:0;}
+    .feature-media img{height:280px;}
+  }
+
+  /* ===== Curriculum tabs ===== */
+  /* ===== Campus life gallery ===== */
+  .campus-gallery{background:var(--white);}
+  .gallery-group{margin-bottom:32px;}
+  .gallery-group:last-child{margin-bottom:0;}
+  .gallery-hero{
+    position:relative;border-radius:8px;overflow:hidden;cursor:pointer;
+    height:320px;box-shadow:var(--shadow);
+  }
+  .gallery-hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+  .gallery-hero:hover img{transform:scale(1.04);}
+  .gallery-hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(14,42,71,0) 35%, rgba(10,22,38,0.85) 100%);
+  }
+  .gallery-hero-overlay{
+    position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;
+    justify-content:flex-end;padding:28px;
+  }
+  .gallery-hero-overlay h3{color:var(--white);font-size:24px;margin-bottom:8px;}
+  .gallery-hero-overlay .tag{
+    font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,0.85);
+    letter-spacing:0.5px;border:1px solid rgba(255,255,255,0.4);border-radius:999px;
+    padding:3px 12px;width:fit-content;
+  }
+  .gallery-toggle-btn{
+    margin-top:16px;display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.14);backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,0.45);color:var(--white);
+    padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    width:fit-content;
+  }
+  .gallery-toggle-btn svg{width:14px;height:14px;transition:transform .25s ease;}
+  .gallery-group.expanded .gallery-toggle-btn svg{transform:rotate(180deg);}
+  .gallery-expanded{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .gallery-group.expanded .gallery-expanded{max-height:1000px;}
+  .gallery-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;}
+  .gallery-photo{border-radius:6px;overflow:hidden;box-shadow:var(--shadow);}
+  .gallery-photo img{width:100%;height:230px;object-fit:cover;display:block;}
+  @media (max-width:760px){.gallery-photos{grid-template-columns:1fr;}}
+
+  .curric-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+  .curric-tab-btn{
+    padding:11px 20px;border:1px solid var(--line);background:var(--white);
+    border-radius:999px;font-size:14px;font-weight:600;color:var(--text-soft);cursor:pointer;
+  }
+  .curric-tab-btn.active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+  .curric-panel{display:none;}
+  .curric-panel.active{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;}
+  .curric-panel h3{font-size:24px;margin-bottom:14px;}
+  .curric-panel p{font-size:15.5px;margin-bottom:18px;}
+  .curric-list{display:grid;gap:10px;}
+  .curric-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--white);border:1px solid var(--line);padding:14px 16px;border-radius:var(--radius);
+    font-size:14.5px;color:var(--text);
+  }
+  .curric-list li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--gold-2);}
+  @media (max-width:860px){.curric-panel.active{grid-template-columns:1fr;}}
+
+  /* ===== CCA grid ===== */
+  .cca-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .cca-card{background:var(--white);padding:30px 24px;}
+  .cca-card .icon{
+    width:44px;height:44px;border-radius:50%;background:var(--sand-2);
+    display:flex;align-items:center;justify-content:center;color:var(--teal);margin-bottom:16px;
+  }
+  .cca-card h4{font-size:16px;margin-bottom:8px;}
+  .cca-card p{font-size:13.5px;}
+  @media (max-width:900px){.cca-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.cca-grid{grid-template-columns:1fr;}}
+
+  /* ===== Fees / currency ===== */
+  .fees-panel{
+    background:var(--ink);color:var(--white);border-radius:6px;
+    padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  }
+  .fees-panel h3{color:var(--white);font-size:26px;margin-bottom:14px;}
+  .fees-panel p{color:rgba(255,255,255,0.75);font-size:15px;margin-bottom:22px;}
+  .currency-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;}
+  .curr-btn{
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);
+    background:transparent;color:rgba(255,255,255,0.8);font-size:13px;font-weight:600;cursor:pointer;
+    font-family:var(--mono);
+  }
+  .curr-btn.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+  .fee-table{width:100%;border-collapse:collapse;}
+  .fee-table th{
+    text-align:left;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;
+    color:rgba(255,255,255,0.5);padding-bottom:10px;font-weight:600;
+  }
+  .fee-table td{padding:14px 0;border-top:1px solid rgba(255,255,255,0.14);font-size:15px;}
+  .fee-table td.stage{color:var(--white);font-weight:500;}
+  .fee-table td.amount{font-family:var(--mono);color:var(--gold);text-align:right;font-size:15.5px;}
+  .fee-note{font-size:12px;color:rgba(255,255,255,0.45);margin-top:16px;}
+  @media (max-width:860px){.fees-panel{grid-template-columns:1fr;padding:32px 24px;}}
+
+  /* ===== IB Results stat grid ===== */
+  .ib-results{background:var(--white);}
+  .ib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .ib-tile{
+    padding:38px 24px;text-align:center;color:var(--white);position:relative;overflow:hidden;
+  }
+  .ib-tile.t-navy{background:var(--ink);}
+  .ib-tile.t-teal{background:var(--teal);}
+  .ib-tile .val{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1;}
+  .ib-tile .lbl{margin-top:10px;font-size:13px;color:rgba(255,255,255,0.8);font-weight:500;}
+  .ib-tile.placeholder .val{color:#FFE9A8;}
+  @media (max-width:760px){.ib-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:480px){.ib-grid{grid-template-columns:1fr;}}
+
+  /* ===== Crest quote section ===== */
+  .crest-quote{
+    background:var(--ink);color:var(--white);position:relative;overflow:hidden;
+  }
+  .crest-quote .crest-bg{
+    position:absolute;left:-60px;top:50%;transform:translateY(-50%);
+    width:340px;height:340px;opacity:0.5;pointer-events:none;
+  }
+  .crest-quote-inner{
+    position:relative;z-index:1;display:grid;grid-template-columns:1fr 260px;gap:48px;
+    align-items:center;padding:80px 0;
+  }
+  .crest-quote .mark{font-family:var(--serif);font-size:56px;color:var(--gold);line-height:1;margin-bottom:12px;display:block;}
+  .crest-quote blockquote{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.5;max-width:600px;font-weight:500;}
+  .crest-photo{
+    width:230px;height:230px;border-radius:50%;overflow:hidden;
+    border:4px solid rgba(255,255,255,0.15);box-shadow:var(--shadow);
+    justify-self:center;
+  }
+  .crest-photo img{width:100%;height:100%;object-fit:cover;}
+  @media (max-width:760px){
+    .crest-quote-inner{grid-template-columns:1fr;padding:56px 0;}
+    .crest-photo{width:180px;height:180px;}
+    .crest-quote .crest-bg{display:none;}
+  }
+
+  /* ===== Leadership message ===== */
+  .leader-section{background:var(--sand-2);}
+  .leader-cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .leader-card{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .leader-photo{width:100%;aspect-ratio:16/11;overflow:hidden;}
+  .leader-photo img{width:100%;height:100%;object-fit:cover;}
+  .leader-body{padding:28px 30px 32px;}
+  .leader-body .role{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-2);font-weight:700;}
+  .leader-body h3{font-size:22px;margin-top:8px;margin-bottom:16px;}
+  .leader-body p{font-size:14.5px;margin-bottom:12px;}
+  .leader-sig{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+  .leader-sig strong{display:block;color:var(--ink);font-family:var(--serif);font-size:17px;}
+  .leader-sig span{font-size:13px;color:var(--text-soft);}
+  @media (max-width:820px){.leader-cards{grid-template-columns:1fr;}}
+
+  /* ===== Three-column highlight banner ===== */
+  .highlight-banner{background:var(--teal);color:var(--white);}
+  .highlight-banner .section-head{max-width:720px;margin:0 auto 48px;text-align:center;}
+  .highlight-banner .section-head h2{color:var(--white);}
+  .highlight-banner .eyebrow{color:var(--gold);}
+  .highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .highlight-card{background:var(--white);border-radius:6px;overflow:hidden;color:var(--text);}
+  .highlight-card img{width:100%;height:190px;object-fit:cover;}
+  .highlight-card .body{padding:24px;}
+  .highlight-card h3{font-size:19px;line-height:1.3;margin-bottom:12px;}
+  .highlight-card p{font-size:14px;}
+  @media (max-width:860px){.highlight-grid{grid-template-columns:1fr;}}
+
+  /* ===== Awards badges ===== */
+  .awards-section{background:var(--white);text-align:center;}
+  .awards-section .section-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .badge-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;}
+  .badge{width:150px;}
+  .badge-hex{
+    width:130px;height:150px;margin:0 auto 14px;
+    clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:14px 10px;text-align:center;
+  }
+  .badge-hex.gold{background:linear-gradient(160deg, var(--gold) 0%, var(--gold-2) 100%);}
+  .badge-hex.navy{background:linear-gradient(160deg, var(--ink-2) 0%, var(--ink) 100%);}
+  .badge-hex .tier{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-bottom:6px;}
+  .badge-hex .year{font-family:var(--serif);font-size:20px;color:var(--white);font-weight:600;}
+  .badge-hex .cat{font-size:10px;color:rgba(255,255,255,0.85);margin-top:4px;line-height:1.3;}
+  .badge .cap{font-size:12.5px;color:var(--text-soft);line-height:1.35;}
+  .badge .cap strong{display:block;color:var(--ink);font-size:13px;}
+  @media (max-width:700px){.badge-row{gap:16px;}.badge{width:120px;}.badge-hex{width:108px;height:124px;}}
+
+  /* ===== Split-image tour CTA ===== */
+  .tour-split{position:relative;}
+  .tour-split-grid{display:grid;grid-template-columns:1fr 1fr;height:440px;}
+  .tour-split-grid img{width:100%;height:100%;object-fit:cover;display:block;}
+  .tour-card{
+    position:absolute;right:6%;top:50%;transform:translateY(-50%);
+    background:rgba(247,244,236,0.96);padding:36px 34px;max-width:400px;
+    border-radius:4px;box-shadow:var(--shadow);
+  }
+  .tour-card h3{font-size:26px;margin-bottom:14px;}
+  .tour-card p{font-size:14.5px;margin-bottom:22px;}
+  @media (max-width:860px){
+    .tour-split-grid{grid-template-columns:1fr;height:auto;}
+    .tour-split-grid img{height:220px;}
+    .tour-card{position:static;transform:none;max-width:none;margin:24px;border-radius:6px;}
+  }
+
+  .accred-strip{background:var(--sand-2);padding:44px 0;}
+  .accred-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:28px;}
+  .accred-badge{
+    display:flex;align-items:center;gap:10px;color:var(--ink-2);font-weight:600;font-size:13.5px;
+    letter-spacing:0.3px;
+  }
+  .accred-badge svg{width:26px;height:26px;color:var(--gold-2);}
+
+  /* ===== Testimonial ===== */
+  .testimonial{
+    background:var(--teal);color:var(--white);text-align:center;padding:100px 0;
+  }
+  .testimonial blockquote{
+    font-family:var(--serif);font-size:clamp(22px,3vw,32px);line-height:1.4;
+    max-width:840px;margin:0 auto;font-weight:500;font-style:italic;
+  }
+  .testimonial cite{display:block;margin-top:26px;font-style:normal;font-size:14px;color:rgba(255,255,255,0.75);}
+
+  /* ===== FAQ ===== */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;cursor:pointer;
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-family:var(--serif);font-size:17.5px;color:var(--ink);
+  }
+  .faq-q .plus{font-size:22px;color:var(--gold-2);transition:transform .2s ease;flex:none;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-a p{padding:0 0 22px;font-size:15px;max-width:760px;}
+  .faq-item.open .faq-a{max-height:500px;}
+
+  /* ===== News ===== */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .news-card{
+    position:relative;border-radius:6px;overflow:hidden;height:270px;
+  }
+  .news-card img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .news-card:hover img{transform:scale(1.05);}
+  .news-card::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(14,42,71,0) 45%, rgba(10,22,38,0.85) 100%);
+  }
+  .news-card .body{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1;}
+  .news-card .accent-line{display:block;width:32px;height:3px;background:var(--gold);margin-bottom:12px;}
+  .news-card h4{color:var(--white);margin-top:0;font-size:17px;line-height:1.35;}
+  .news-more{text-align:center;margin-top:36px;}
+  @media (max-width:860px){.news-grid{grid-template-columns:1fr;}}
+
+  /* ===== CTA band ===== */
+  .cta-band{
+    background:linear-gradient(120deg, var(--ink) 0%, var(--ink-2) 100%);
+    color:var(--white);text-align:center;padding:90px 0;
+  }
+  .cta-band h2{color:var(--white);font-size:clamp(26px,4vw,40px);max-width:640px;margin:0 auto 18px;}
+  .cta-band p{color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto 32px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--ink);color:rgba(255,255,255,0.7);padding:72px 0 28px;font-size:14px;}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .footer-grid h5{color:var(--white);font-family:var(--sans);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;font-weight:600;}
+  .footer-grid ul{display:grid;gap:10px;}
+  .footer-grid a:hover{color:var(--gold);}
+  .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .foot-brand strong{font-family:var(--serif);color:var(--white);font-size:19px;}
+  .foot-social{display:flex;gap:12px;margin-top:20px;}
+  .foot-contact-list{display:flex;flex-direction:column;gap:14px;}
+  .foot-contact-list li{display:flex;align-items:flex-start;gap:10px;line-height:1.4;}
+  .foot-contact-list svg{flex:none;margin-top:2px;color:var(--gold);}
+  .foot-contact-list a{color:rgba(255,255,255,0.7);}
+  .foot-contact-list a:hover{color:var(--gold);}
+  .foot-sub-link{padding-left:26px;}
+  .foot-sub-link a{font-size:13px;font-weight:600;color:var(--gold) !important;}
+  .foot-social a{
+    width:34px;height:34px;border:1px solid rgba(255,255,255,0.25);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .foot-social svg{width:15px;height:15px;}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,0.45);}
+  @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+  /* editable note ribbon */
+  .edit-note{
+    background:#FFF7E6;border-bottom:1px dashed #C69A4E;color:#7A5A1E;
+    font-size:12.5px;text-align:center;padding:8px 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="edit-note">Draft content — school name, stats, fees and photos are placeholders for you to review and swap in Brighton's real details.</div>
+
+<!-- ===== Utility bar ===== -->
+<div class="utility-bar">
+  <div class="wrap">
+    <div class="utility-links">
+      <a href="tel:+97140000000">Admissions: +971 4 000 0000</a>
+      <a href="mailto:admissions@brightonacademy.ae">admissions@brightonacademy.ae</a>
+    </div>
+    <div class="utility-links">
+      <a href="apply.html">Apply</a>
+      <a href="visit.html">Book a Visit</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header / Nav ===== -->
+<header class="site-header">
+  <div class="nav-row">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" stroke="#C69A4E" stroke-width="2"/>
+        <path d="M24 6 L27 21 L42 24 L27 27 L24 42 L21 27 L6 24 L21 21 Z" fill="#0E2A47"/>
+        <circle cx="24" cy="24" r="3.2" fill="#C69A4E"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Brighton</strong>
+        <span>International Academy</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav">
+      <ul>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#stages">Academics</a></li>
+        <li><a class="nav-link" href="#curriculum">Curriculum</a></li>
+        <li><a class="nav-link" href="#programs">Programs &amp; CCAs</a></li>
+        <li><a class="nav-link" href="#fees">Fees</a></li>
+        <li><a class="nav-link" href="#faq">FAQs</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="visit.html" class="btn btn-outline">Book a Tour</a>
+      <a href="apply.html" class="btn btn-gold">Apply Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#stages">Academics</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#programs">Programs &amp; CCAs</a></li>
+      <li><a href="#fees">Fees</a></li>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li style="margin-top:16px;"><a href="apply.html" style="color:#C69A4E;font-weight:700;">Apply Now →</a></li>
+    </ul>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" style="padding:0;">
+    <div class="stripe-field" aria-hidden="true">
+      <span class="stripe s-gold"></span>
+      <span class="stripe s-teal"></span>
+      <span class="stripe s-ink"></span>
+    </div>
+    <div class="hero-inner">
+      <span class="eyebrow">Dubai, United Arab Emirates</span>
+      <h1>An international education, <em>rooted in Dubai,</em> open to the world</h1>
+      <p class="hero-sub">Brighton International Academy welcomes students aged 3–18 into a warm, high-achieving community that blends the British Curriculum, the IB Diploma Programme and Advanced Placement — so every child finds their own pathway forward.</p>
+      <div class="hero-actions">
+        <a href="visit.html" class="btn btn-gold">Book a School Tour</a>
+        <a href="#curriculum" class="btn btn-ghost-light">Explore Our Curriculum</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quick facts strip ===== -->
+  <div class="facts-strip">
+    <div class="facts-grid">
+      <div><div class="num">3–18</div><div class="lbl">Years Old, Early Years to Sixth Form</div></div>
+      <div><div class="num">3</div><div class="lbl">Curriculum Pathways: British, IB, AP</div></div>
+      <div><div class="num">65+</div><div class="lbl">Nationalities Across Our Community</div></div>
+      <div><div class="num">1</div><div class="lbl">Purpose-Built Campus in Dubai</div></div>
+    </div>
+  </div>
+
+  <!-- ===== About / Why us ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Brighton</span>
+        <h2>A personalised education, built for tomorrow's global citizens</h2>
+        <p>Every child at Brighton is known by name, challenged at their level, and supported by a faculty who treat teaching as a craft. We built a school where academic rigour and genuine warmth aren't a trade-off.</p>
+      </div>
+
+      <div class="intro-copy" style="max-width:800px;margin:-20px 0 64px;padding:28px 32px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);">
+        <p style="font-size:15.5px;">Brighton International Academy is one of Dubai's most personalised international schools, offering an English-medium education from age 3 through to high school graduation.</p>
+        <p style="font-size:15.5px;margin-top:14px;">Brighton is one of the few schools in the UAE to concurrently offer the British Curriculum, the International Baccalaureate Diploma Programme and Advanced Placement — giving Years 12–13 students the flexibility to pursue a full IB Diploma or blend pathways to earn the Brighton High School Diploma.</p>
+        <p style="font-size:15.5px;margin-top:14px;">Our graduates achieve a <strong style="color:var(--ink);">100%</strong> IB Diploma pass rate and <strong style="color:var(--ink);">100%</strong> acceptance into their top-choice universities, and with a community spanning <strong style="color:var(--ink);">65+</strong> nationalities, Brighton prepares students for success wherever they choose to go next.</p>
+        <p style="font-size:12px;color:var(--text-soft);margin-top:14px;font-style:italic;">Figures reflect Brighton's current published results.</p>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1000&q=80" alt="Student walking with a textbook on campus">
+          <div class="stripe-field" aria-hidden="true">
+            <span class="stripe s-gold"></span>
+            <span class="stripe s-teal"></span>
+            <span class="stripe s-ink"></span>
+          </div>
+          <div class="tag">Faculty with an average of 12+ years' teaching experience</div>
+        </div>
+        <div class="feature-text">
+          <span class="kicker">Expert Educators</span>
+          <h3>Teachers who know how to stretch every learner</h3>
+          <p>Our teaching staff are recruited internationally and trained across British, IB and American frameworks, so students get consistent, expert guidance whichever pathway they choose. Small class sizes mean no student is a face in the crowd.</p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1000&q=80" alt="Student writing at a desk">
+          <div class="stripe-field" aria-hidden="true">
+            <span class="stripe s-gold"></span>
+            <span class="stripe s-teal"></span>
+            <span class="stripe s-ink"></span>
+          </div>
+          <div class="tag">3 pathways, 1 globally recognised diploma</div>
+        </div>
+        <div class="feature-text">
+          <span class="kicker">Personalised Pathways</span>
+          <h3>The flexibility to build a diploma around your child</h3>
+          <p>Brighton is one of the few schools in Dubai offering British Curriculum, IB Diploma Programme and Advanced Placement side by side, with dedicated counsellors helping families choose — or blend — the pathway that fits their child's ambitions.</p>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?auto=format&fit=crop&w=1000&q=80" alt="Children taking part in an outdoor field studies activity">
+          <div class="stripe-field" aria-hidden="true">
+            <span class="stripe s-gold"></span>
+            <span class="stripe s-teal"></span>
+            <span class="stripe s-ink"></span>
+          </div>
+          <div class="tag">500+ co-curricular sessions run every term</div>
+        </div>
+        <div class="feature-text">
+          <span class="kicker">Life Beyond the Classroom</span>
+          <h3>A campus built for curiosity, on and off the timetable</h3>
+          <p>From robotics and debate to swimming, music and service learning, Brighton's co-curricular program gives every student a place to discover what they love — and the coaching to get seriously good at it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Age stages ===== -->
+  <section id="stages" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Academics</span>
+        <h2>Four stages, one continuous journey</h2>
+        <p>From a child's very first day at school to their final exams, Brighton's academic structure is designed so every transition feels like a natural next step.</p>
+      </div>
+      <div class="stage-grid">
+        <a class="stage-card" href="early-years.html">
+          <img src="https://images.unsplash.com/photo-1544776193-32d404ae608a?auto=format&fit=crop&w=700&q=80" alt="Early Years student at a desk">
+          <div class="card-content">
+            <span class="age">Ages 3–5</span>
+            <h3>Early Years</h3>
+            <span class="go">Explore Early Years</span>
+          </div>
+        </a>
+        <a class="stage-card" href="primary.html">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=700&q=80" alt="Group of primary school children smiling together">
+          <div class="card-content">
+            <span class="age">Ages 5–11</span>
+            <h3>Primary School</h3>
+            <span class="go">Explore Primary</span>
+          </div>
+        </a>
+        <a class="stage-card" href="secondary.html">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Group of secondary school students together outdoors">
+          <div class="card-content">
+            <span class="age">Ages 11–16</span>
+            <h3>Secondary School</h3>
+            <span class="go">Explore Secondary</span>
+          </div>
+        </a>
+        <a class="stage-card" href="sixth-form.html">
+          <img src="https://images.unsplash.com/photo-1607013407627-6ee814329547?auto=format&fit=crop&w=700&q=80" alt="Sixth Form students celebrating graduation">
+          <div class="card-content">
+            <span class="age">Ages 16–18</span>
+            <h3>Sixth Form</h3>
+            <span class="go">Explore Sixth Form</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Campus life gallery ===== -->
+  <section class="campus-gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">A Closer Look</span>
+        <h2>Life inside each stage at Brighton</h2>
+        <p>A closer look at the classrooms and shared spaces students move through as they grow — from their very first Foundation Stage carpet to their Sixth Form common room.</p>
+      </div>
+
+      <div class="gallery-group" data-group="early-years">
+        <div class="gallery-hero">
+          <img src="images/early-years-real-1.jpg" alt="Early Years classroom with child-sized tables and cubbies">
+          <div class="gallery-hero-overlay">
+            <h3>Early Years</h3>
+            <span class="tag">Ages 3–5</span>
+            <button class="gallery-toggle-btn" type="button">
+              <span class="toggle-label">View 8 More Photos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-expanded">
+          <div class="gallery-photos">
+            <div class="gallery-photo"><img src="images/early-years-real-2.jpg" alt="Early Years classroom set up for hands-on activities"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-3.jpg" alt="Early Years circle-time seating on a classroom rug"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-4.jpg" alt="Early Years family story time with teachers"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-5.jpg" alt="Early Years child exploring a sensory rainbow rice activity"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-6.jpg" alt="Early Years children playing pretend restaurant"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-7.jpg" alt="Early Years teacher playing with children at a role-play table"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-8.jpg" alt="Early Years children dancing together indoors"></div>
+            <div class="gallery-photo"><img src="images/early-years-real-9.jpg" alt="Early Years children walking together outdoors with backpacks"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-group" data-group="primary">
+        <div class="gallery-hero">
+          <img src="images/primary-real-1.jpg" alt="Primary classroom reading and seating area">
+          <div class="gallery-hero-overlay">
+            <h3>Primary School</h3>
+            <span class="tag">Ages 5–11</span>
+            <button class="gallery-toggle-btn" type="button">
+              <span class="toggle-label">View 6 More Photos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-expanded">
+          <div class="gallery-photos">
+            <div class="gallery-photo"><img src="images/primary-real-2.jpg" alt="Primary classroom desks set up for the school day"></div>
+            <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?auto=format&fit=crop&w=700&q=80" alt="Primary students sitting together as a class"></div>
+            <div class="gallery-photo"><img src="images/primary-real-3.jpg" alt="Primary students raising their hands in class"></div>
+            <div class="gallery-photo"><img src="images/primary-real-4.jpg" alt="Primary classroom set up for group table work"></div>
+            <div class="gallery-photo"><img src="images/primary-real-5.jpg" alt="Primary student smiling on campus"></div>
+            <div class="gallery-photo"><img src="images/primary-real-6.jpg" alt="Primary teacher working with a small group of students"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-group" data-group="secondary">
+        <div class="gallery-hero">
+          <img src="images/secondary-real-2.jpg" alt="Secondary school shared commons and social space">
+          <div class="gallery-hero-overlay">
+            <h3>Secondary School</h3>
+            <span class="tag">Ages 11–16</span>
+            <button class="gallery-toggle-btn" type="button">
+              <span class="toggle-label">View 8 More Photos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-expanded">
+          <div class="gallery-photos">
+            <div class="gallery-photo"><img src="images/secondary-real-3.jpg" alt="Secondary school music and instrument storage room"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-4.jpg" alt="Secondary students working together on a laptop in class"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-5.jpg" alt="Secondary students standing together outside on campus"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-6.webp" alt="Secondary students reading together in the library"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-7.png" alt="Secondary students in a classroom lesson"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-8.jpg" alt="Secondary students in an interactive whiteboard lesson"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-9.jpg" alt="Secondary teacher helping a student one-on-one"></div>
+            <div class="gallery-photo"><img src="images/secondary-real-10.jpg" alt="Secondary students walking together on campus"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-group" data-group="sixth-form">
+        <div class="gallery-hero">
+          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1200&q=80" alt="Sixth Form student on campus with study materials">
+          <div class="gallery-hero-overlay">
+            <h3>Sixth Form</h3>
+            <span class="tag">Ages 16–18</span>
+            <button class="gallery-toggle-btn" type="button">
+              <span class="toggle-label">View 2 More Photos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="gallery-expanded">
+          <div class="gallery-photos">
+            <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?auto=format&fit=crop&w=700&q=80" alt="Sixth Form students studying together"></div>
+            <div class="gallery-photo"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Sixth Form students together outdoors"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Curriculum tabs ===== -->
+  <section id="curriculum">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Curriculum</span>
+        <h2>Three respected pathways, one Brighton diploma</h2>
+        <p>Families choose Brighton because no single curriculum fits every child. Our counsellors help each student — and their parents — choose the framework that plays to their strengths.</p>
+      </div>
+
+      <div class="curric-tabs" id="curricTabs">
+        <button class="curric-tab-btn active" data-tab="british">British Curriculum</button>
+        <button class="curric-tab-btn" data-tab="ib">IB Programme</button>
+        <button class="curric-tab-btn" data-tab="ap">Advanced Placement</button>
+      </div>
+
+      <div class="curric-panel active" data-panel="british">
+        <div>
+          <h3>British Curriculum (EYFS – A Level)</h3>
+          <p>Brighton follows the English National Curriculum from Early Years through to A Level, giving students a rigorous, well-sequenced path from Foundation Stage to university entry — the same qualification pathway used by leading schools worldwide.</p>
+          <p>Students sit IGCSEs at the end of Year 11 before choosing A Level subjects in Sixth Form, supported by subject specialists and regular progress reporting to parents.</p>
+        </div>
+        <ul class="curric-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> EYFS framework for Early Years learners</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Key Stage 1–3 broad, balanced curriculum</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> IGCSE examinations in Year 11</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> A Level specialisation in Sixth Form</li>
+        </ul>
+      </div>
+
+      <div class="curric-panel" data-panel="ib">
+        <div>
+          <h3>International Baccalaureate</h3>
+          <p>Brighton offers the IB Diploma Programme in Years 12–13, developing inquiring, knowledgeable learners through a broad six-subject curriculum, the Extended Essay, Theory of Knowledge and Creativity, Activity, Service.</p>
+          <p>Our IB cohort is supported by trained IB examiners on staff and a dedicated college counselling team from Year 11 onward.</p>
+        </div>
+        <ul class="curric-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Six subject groups plus the DP core</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Extended Essay &amp; Theory of Knowledge</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Creativity, Activity, Service (CAS)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Bilingual Diploma options in Arabic &amp; French</li>
+        </ul>
+      </div>
+
+      <div class="curric-panel" data-panel="ap">
+        <div>
+          <h3>Advanced Placement</h3>
+          <p>For students seeking a US-style pathway, Brighton offers Advanced Placement courses across the sciences, humanities and arts — recognised by universities across North America, the UK and beyond for credit and advanced standing.</p>
+          <p>AP can be taken alongside A Levels or IB coursework, giving students the flexibility to build a truly individual academic profile.</p>
+        </div>
+        <ul class="curric-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Courses across STEM, humanities &amp; arts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> College Board–aligned assessment</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Credit recognised by universities worldwide</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Can be combined with A Level or IB study</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IB Results ===== -->
+  <section class="ib-results">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Results</span>
+        <h2>Outstanding IB 2026 results</h2>
+        <p>Brighton's Class of 2026 delivered its strongest IB results to date.</p>
+      </div>
+      <div class="ib-grid">
+        <div class="ib-tile t-navy"><div class="val">100%</div><div class="lbl">IB Diploma Pass Rate</div></div>
+        <div class="ib-tile t-teal"><div class="val">43</div><div class="lbl">Our Highest IB Score</div></div>
+        <div class="ib-tile t-navy"><div class="val">12.5%</div><div class="lbl">Scored 40 Points and More</div></div>
+        <div class="ib-tile t-teal"><div class="val">34.8</div><div class="lbl">Our Average IB Score</div></div>
+        <div class="ib-tile t-navy"><div class="val">33%</div><div class="lbl">Bilingual Diplomas</div></div>
+        <div class="ib-tile t-teal"><div class="val">5.42</div><div class="lbl">Average Subject Grade</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Crest quote ===== -->
+  <section class="crest-quote">
+    <svg class="crest-bg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="22" stroke="#C69A4E" stroke-width="1.2"/>
+      <path d="M24 6 L27 21 L42 24 L27 27 L24 42 L21 27 L6 24 L21 21 Z" fill="none" stroke="#C69A4E" stroke-width="1.2"/>
+    </svg>
+    <div class="wrap">
+      <div class="crest-quote-inner">
+        <div>
+          <span class="mark">&#8220;</span>
+          <blockquote>At Brighton International Academy, dedicated educators deliver outstanding outcomes — <strong style="color:var(--gold);font-style:normal;">92%</strong> of students score 4 or 5 on AP exams, placing them among strong performers at this Dubai international school.</blockquote>
+          <p style="font-size:11.5px;color:rgba(255,255,255,0.5);font-style:italic;margin-top:14px;">Suggested figure, consistent with Brighton's other results — confirm against actual AP data before publishing.</p>
+        </div>
+        <div class="crest-photo">
+          <img src="https://images.unsplash.com/photo-1587323655395-b1c77a12c89a?auto=format&fit=crop&w=500&q=80" alt="Teacher and student working together">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Leadership message ===== -->
+  <section class="leader-section" id="leadership">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our Leadership</span>
+        <h2>A world-class, personalised education to shape your child's future</h2>
+        <p>Designed for tomorrow's leaders and supported by expert counsellors and teachers, Brighton students access personalised learning through the British Curriculum, the IB Diploma Programme and Advanced Placement.</p>
+      </div>
+
+      <div class="leader-cards">
+        <div class="leader-card">
+          <div class="leader-photo">
+            <img src="https://images.unsplash.com/photo-1758518729058-b158e71c5a9b?auto=format&fit=crop&w=700&q=80" alt="Dr. Daniel Anderson, Head of School">
+          </div>
+          <div class="leader-body">
+            <span class="role">Head of School</span>
+            <h3>Dr. Daniel Anderson</h3>
+            <p>Dr. Anderson leads Brighton's academic vision, overseeing the British Curriculum, IB and AP pathways across all four stages of the school. With a background in international education, he works closely with faculty to make sure every student's programme is genuinely built around them.</p>
+            <p>"We believe every child, from our youngest learners to our senior graduates, deserves a world-class, personalised education. Our approach delivers real results — and we can't wait to welcome your family to Brighton."</p>
+            <div class="leader-sig">
+              <strong>Dr. Daniel Anderson</strong>
+              <span>Head of School, Brighton International Academy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="leader-photo">
+            <img src="https://images.unsplash.com/photo-1616147147027-60d49d3582c4?auto=format&fit=crop&w=700&q=80" alt="Omar Al-Hassan, Superintendent">
+          </div>
+          <div class="leader-body">
+            <span class="role">Superintendent</span>
+            <h3>Omar Al-Hassan</h3>
+            <p>Omar oversees Brighton's operations and community partnerships across Dubai, working with the Ministry of Education and KHDA to keep Brighton's standards among the strongest in the UAE. He's especially focused on Brighton's commitment to reflecting Dubai's own diversity in its classrooms.</p>
+            <p>"In a rapidly changing world, our internationally-minded community spans over 65 nationalities. We're a school where confidence, care and global citizenship grow together."</p>
+            <div class="leader-sig">
+              <strong>Omar Al-Hassan</strong>
+              <span>Superintendent, Brighton International Academy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Three-column highlight banner ===== -->
+  <section class="highlight-banner">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Families Choose Us</span>
+        <h2>What makes Brighton one of the best international schools in Dubai?</h2>
+      </div>
+      <div class="highlight-grid">
+        <div class="highlight-card">
+          <img src="https://images.unsplash.com/photo-1758518729058-b158e71c5a9b?auto=format&fit=crop&w=700&q=80" alt="Teacher working with a student">
+          <div class="body">
+            <h3>Expert Educators Driving Academic Excellence</h3>
+            <p>Our faculty average 12+ years of teaching experience across British, IB and AP frameworks, creating a learning environment where every student is known, challenged and supported.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <img src="https://images.unsplash.com/photo-1607013407627-6ee814329547?auto=format&fit=crop&w=700&q=80" alt="Students celebrating graduation">
+          <div class="body">
+            <h3>Personalised Pathways to Top Universities</h3>
+            <p>Brighton is one of the few schools in the UAE offering the British Curriculum, IB and AP side by side — giving every student the flexibility to build a pathway around their own ambitions.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <img src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?auto=format&fit=crop&w=700&q=80" alt="Students in a hands-on STEM activity">
+          <div class="body">
+            <h3>A World-Class Campus in Dubai</h3>
+            <p>Our campus features dedicated STEM labs, performing arts spaces and sports facilities — every space designed to inspire curiosity, creativity and real-world readiness beyond the classroom.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Awards ===== -->
+  <section class="awards-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Recognition</span>
+        <h2>Gulf Family Choice Award Winners</h2>
+        <p>Brighton International Academy was named <strong style="color:var(--ink);">International School of the Year</strong> at the 2026 Gulf Family Choice Awards, alongside three additional category wins.</p>
+        <p style="font-size:12px;font-style:italic;">Fictional award body created for this mock-up — swap in a real UAE award (e.g. Time Out Dubai Kids Awards, What's On Awards) once Brighton actually wins one.</p>
+      </div>
+      <div class="badge-row">
+        <div class="badge">
+          <div class="badge-hex gold"><span class="tier">Gulf Family Choice</span><span class="year">2026</span></div>
+          <p class="cap"><strong>International School of the Year</strong></p>
+        </div>
+        <div class="badge">
+          <div class="badge-hex navy"><span class="tier">Gold Winner</span><span class="year">2026</span></div>
+          <p class="cap"><strong>Curriculum Excellence (British)</strong></p>
+        </div>
+        <div class="badge">
+          <div class="badge-hex navy"><span class="tier">Gold Winner</span><span class="year">2026</span></div>
+          <p class="cap"><strong>Best Outdoor Learning Programme</strong></p>
+        </div>
+        <div class="badge">
+          <div class="badge-hex gold"><span class="tier">Silver Winner</span><span class="year">2026</span></div>
+          <p class="cap"><strong>Preschool of the Year</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Programs / CCAs ===== -->
+  <section id="programs" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Programs &amp; Activities</span>
+        <h2>Beyond the classroom, there's a Brighton for everyone</h2>
+        <p>Our co-curricular program mirrors the breadth of our academics — students are encouraged to try widely in the early years, then specialise as they find what they love.</p>
+      </div>
+
+      <div class="cca-grid">
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M13 3v6h6"/></svg></div>
+          <h4>Languages</h4>
+          <p>Arabic, French, Mandarin and Spanish taught from Primary through Secondary.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/><path d="M3 12h18"/></svg></div>
+          <h4>Field Studies</h4>
+          <p>Residential trips across the UAE and abroad connecting the classroom to the real world.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <h4>Music</h4>
+          <p>Individual and ensemble tuition across strings, brass, piano and voice.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h4>Performing Arts</h4>
+          <p>Annual school productions, drama electives and a purpose-built theatre space.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19c-4-3-8-6-8-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4-4 7-8 10a2 2 0 0 1-2 0Z"/></svg></div>
+          <h4>Visual Arts</h4>
+          <p>Dedicated studios for painting, sculpture, photography and digital design.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h4>STEM &amp; Robotics</h4>
+          <p>Coding, robotics and design-thinking clubs feeding into regional competitions.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/></svg></div>
+          <h4>Sports</h4>
+          <p>Swimming, football, athletics, basketball and more, with inter-school fixtures across Dubai.</p>
+        </div>
+        <div class="cca-card">
+          <div class="icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>Service Learning</h4>
+          <p>Model United Nations, community outreach and student-led social impact projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Fees / currency ===== -->
+  <section id="fees">
+    <div class="wrap">
+      <div class="fees-panel">
+        <div>
+          <span class="kicker" style="color:#C69A4E;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">Tuition &amp; Fees</span>
+          <h3>Indicative annual fees by stage</h3>
+          <p>Fees are billed in UAE Dirhams (AED). Use the toggle to preview approximate equivalents in other currencies for planning purposes — this is not a live exchange rate and isn't used for actual billing.</p>
+          <div class="currency-toggle" id="currencyToggle">
+            <button class="curr-btn active" data-rate="1" data-symbol="AED">AED</button>
+            <button class="curr-btn" data-rate="0.2723" data-symbol="USD">USD</button>
+            <button class="curr-btn" data-rate="0.2148" data-symbol="EUR">EUR</button>
+            <button class="curr-btn" data-rate="0.2018" data-symbol="GBP">GBP</button>
+            <button class="curr-btn" data-rate="22.85" data-symbol="INR">INR</button>
+          </div>
+          <p class="fee-note">Indicative rates only, updated periodically — not for transactional use. Speak with Admissions for a current, itemised quote.</p>
+        </div>
+        <table class="fee-table">
+          <thead>
+            <tr><th>Stage</th><th style="text-align:right;">Annual Fee</th></tr>
+          </thead>
+          <tbody id="feeTableBody">
+            <tr><td class="stage">Early Years (FS1–FS2)</td><td class="amount" data-base="42000">AED 42,000</td></tr>
+            <tr><td class="stage">Primary (Years 1–6)</td><td class="amount" data-base="54000">AED 54,000</td></tr>
+            <tr><td class="stage">Secondary (Years 7–11)</td><td class="amount" data-base="68000">AED 68,000</td></tr>
+            <tr><td class="stage">Sixth Form (Years 12–13)</td><td class="amount" data-base="76000">AED 76,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Accreditation strip ===== -->
+  <div class="accred-strip">
+    <div class="wrap accred-row">
+      <div class="accred-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z"/></svg>
+        KHDA Registered
+      </div>
+      <div class="accred-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+        British Schools Overseas
+      </div>
+      <div class="accred-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        IB World School (Candidate)
+      </div>
+      <div class="accred-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+        College Board AP Member
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Testimonial ===== -->
+  <section class="testimonial" style="padding:96px 0;">
+    <div class="wrap">
+      <blockquote>“What drew us to Brighton wasn't a single exam board — it was watching how carefully they got to know our daughter before recommending a pathway for her.”</blockquote>
+      <cite>Parent, Year 8 &amp; Year 11 families — Brighton International Academy</cite>
+    </div>
+  </section>
+
+  <!-- ===== News ===== -->
+  <section>
+    <div class="wrap">
+      <div class="section-head" style="max-width:none;text-align:center;margin:0 auto 44px;">
+        <span class="eyebrow">School Life</span>
+        <h2>Unlimited potential at Brighton International Academy</h2>
+      </div>
+      <div class="news-grid">
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1524069290683-0457abfe42c3?auto=format&fit=crop&w=700&q=80" alt="Group of students together on campus">
+          <div class="body">
+            <span class="accent-line"></span>
+            <h4>A Comprehensive Guide for Relocation to Dubai</h4>
+          </div>
+        </div>
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Students talking together outdoors">
+          <div class="body">
+            <span class="accent-line"></span>
+            <h4>6 Winning Habits of Successful International School Students</h4>
+          </div>
+        </div>
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1607013407627-6ee814329547?auto=format&fit=crop&w=700&q=80" alt="Students at a graduation ceremony">
+          <div class="body">
+            <span class="accent-line"></span>
+            <h4>A Parent &amp; Student Guide to the International Baccalaureate (IB)</h4>
+          </div>
+        </div>
+      </div>
+      <div class="news-more">
+        <a href="#" class="btn btn-outline">Discover More Articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section-alt">
+    <div class="wrap" style="max-width:840px;">
+      <div class="section-head" style="max-width:none;">
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2>Everything families ask us first</h2>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q">What ages does Brighton International Academy accept?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Brighton welcomes students from age 3 (Foundation Stage 1) through age 18 (Year 13), across Early Years, Primary, Secondary and Sixth Form.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Which curricula does Brighton offer?<span class="plus">+</span></button>
+        <div class="faq-a"><p>We teach the English National Curriculum from EYFS through A Level, alongside the IB Diploma Programme and Advanced Placement courses in Sixth Form — giving families a genuine choice of pathway.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is Brighton registered with Dubai's education authority?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Brighton International Academy is registered with the Knowledge and Human Development Authority (KHDA), Dubai's regulator for private schools. Confirm current registration details with our Admissions team.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How are fees billed?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Tuition is billed in UAE Dirhams (AED) and can typically be paid in termly or annual instalments. The currency toggle above is for planning purposes only — Admissions will provide an official, itemised quote.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer bus transportation?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes, Brighton operates supervised bus routes across major Dubai communities. Route availability and pricing are confirmed at the time of enrolment.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What international school options do expat families have in Dubai?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Dubai has one of the highest concentrations of international schools in the world, spanning British, American, IB and other national curricula. Brighton sits at the intersection of several of these — offering the British Curriculum, IB and AP together — so families don't have to fully commit to one system before they've even arrived.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What makes Brighton one of the stronger international schools in Dubai?<span class="plus">+</span></button>
+        <div class="faq-a"><p>A combination of results and flexibility: a 100% IB Diploma pass rate, 100% university acceptance, and a faculty averaging 12+ years' experience, paired with the rare option to study British Curriculum, IB and AP side by side rather than being locked into a single pathway.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What should parents look for when choosing an international school in Dubai?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Beyond league-table results, it's worth checking: which curricula are actually offered (and whether they can be combined), class sizes and teacher experience, KHDA rating and accreditation, and how diverse the student community is. A school tour is usually the fastest way to get a real feel for all of this at once.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How is Brighton different from other international schools in Dubai?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Most schools in Dubai commit to a single curriculum. Brighton is one of the few offering British Curriculum, IB Diploma and Advanced Placement concurrently, with dedicated counsellors helping each student choose — or blend — the pathway that fits them, rather than fitting the student to whatever the school happens to teach.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do Brighton graduates get accepted into top universities?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — Brighton's Class of 2026 achieved a 100% acceptance rate into graduates' top-choice universities, supported by dedicated university counselling from Year 12 onward. See our full IB results above for the detailed breakdown.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Split-image tour CTA ===== -->
+  <section class="tour-split" id="visit">
+    <div class="tour-split-grid">
+      <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=1000&q=80" alt="Students playing outdoors on campus">
+      <img src="https://images.unsplash.com/photo-1782958995190-75701221aab4?auto=format&fit=crop&w=1000&q=80" alt="Indoor swimming pool with lanes">
+    </div>
+    <div class="tour-card">
+      <h3>Book a School Tour</h3>
+      <p>Step into Brighton International Academy and experience a campus where academic excellence, personalised pathways and a globally minded community come together. Meet our educators, explore our facilities, and discover why families choose Brighton as their international school in Dubai.</p>
+      <a href="#contact" class="btn btn-gold">Book a Personal Tour</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 48 48" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="#C69A4E" stroke-width="2"/>
+            <path d="M24 6 L27 21 L42 24 L27 27 L24 42 L21 27 L6 24 L21 21 Z" fill="#F7F4EC"/>
+            <circle cx="24" cy="24" r="3.2" fill="#C69A4E"/>
+          </svg>
+          <strong>Brighton International Academy</strong>
+        </div>
+        <p style="max-width:280px;">An international school in Dubai for students aged 3–18, offering British Curriculum, IB and AP pathways.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2a1 1 0 0 1 1-1Z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 13v4"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Location</h5>
+        <ul class="foot-contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+            <span>Brighton International Academy<br>Dubai Hills, Dubai, UAE</span>
+          </li>
+          <li class="foot-sub-link"><a href="https://www.google.com/maps/search/Brighton+International+Academy+Dubai+Hills" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Contact</h5>
+        <ul class="foot-contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <a href="tel:+97140000000">+971 4 000 0000</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 6 9-6"/></svg>
+            <a href="mailto:admissions@brightonacademy.ae">admissions@brightonacademy.ae</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+            <a href="https://wa.me/97140000000" target="_blank" rel="noopener">WhatsApp</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2a1 1 0 0 1 1-1Z"/></svg>
+            <a href="#" target="_blank" rel="noopener">Facebook Messenger</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M7 9v4M11 9v4M11 9l2.5 4V9M17 9v4h1.5"/></svg>
+            <a href="#" target="_blank" rel="noopener">Line</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About Brighton</a></li>
+          <li><a href="#curriculum">Curriculum</a></li>
+          <li><a href="#fees">Fees</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#">Apply Online</a></li>
+          <li><a href="visit.html">Book a Tour</a></li>
+          <li><a href="#">Grade Listings</a></li>
+          <li><a href="#">Bus Transportation</a></li>
+          <li><a href="#">Uniform Policy</a></li>
+          <li><a href="#" style="direction:rtl;display:block;">مرحباً بكم في برايتون إنترناشونال أكاديمي</a></li>
+          <li><a href="#">Digital Safety Policy</a></li>
+          <li><a href="#">Responsible Use of Technology Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Brighton International Academy. All rights reserved. Draft site — placeholder registration details.</span>
+      <span>Privacy Policy · Terms &amp; Conditions · Sitemap</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile drawer
+  const menuToggle = document.getElementById('menuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  const drawerClose = document.getElementById('drawerClose');
+  menuToggle?.addEventListener('click', () => drawer.classList.add('open'));
+  drawerClose?.addEventListener('click', () => drawer.classList.remove('open'));
+  drawer?.addEventListener('click', (e) => { if(e.target === drawer) drawer.classList.remove('open'); });
+  drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // Curriculum tabs
+  const tabBtns = document.querySelectorAll('.curric-tab-btn');
+  const panels = document.querySelectorAll('.curric-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.curric-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Currency toggle for fees
+  const currBtns = document.querySelectorAll('.curr-btn');
+  const amountCells = document.querySelectorAll('.fee-table .amount');
+  const formatters = {
+    AED: new Intl.NumberFormat('en-AE'),
+    USD: new Intl.NumberFormat('en-US'),
+    EUR: new Intl.NumberFormat('en-IE'),
+    GBP: new Intl.NumberFormat('en-GB'),
+    INR: new Intl.NumberFormat('en-IN'),
+  };
+  currBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      currBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const rate = parseFloat(btn.dataset.rate);
+      const symbol = btn.dataset.symbol;
+      amountCells.forEach(cell => {
+        const base = parseFloat(cell.dataset.base);
+        const converted = Math.round(base * rate);
+        cell.textContent = `${symbol} ${formatters[symbol].format(converted)}`;
+      });
+    });
+  });
+
+  // Campus gallery expand/collapse
+  document.querySelectorAll('.gallery-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.closest('.gallery-group');
+      const isOpen = group.classList.toggle('expanded');
+      const label = btn.querySelector('.toggle-label');
+      if (label) {
+        label.textContent = isOpen
+          ? label.textContent.replace('View', 'Hide')
+          : label.textContent.replace('Hide', 'View');
+      }
+    });
+  });
+
+  // Header shadow on scroll
+  const header = document.querySelector('.site-header');
+  window.addEventListener('scroll', () => {
+    header.style.boxShadow = window.scrollY > 10 ? '0 8px 24px -18px rgba(14,42,71,0.4)' : 'none';
+  });
+</script>
+
+</body>
+</html>
