@@ -118,6 +118,32 @@
   .gallery-cap{position:absolute;left:0;right:0;bottom:0;padding:32px;z-index:1;}
   .gallery-cap h4{color:var(--white);font-size:19px;}
 
+  .life-gallery{padding:64px 0 20px;}
+  .life-gallery .kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:10px;display:block;}
+  .life-gallery h2{font-size:26px;margin-bottom:28px;}
+  .life-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .life-card{border-radius:6px;overflow:hidden;box-shadow:var(--shadow);}
+  .life-card img{width:100%;height:340px;object-fit:cover;display:block;}
+  .life-card figcaption{padding:14px 4px 0;font-size:14px;color:var(--text-soft);}
+  @media (max-width:860px){.life-grid{grid-template-columns:1fr;}.life-card img{height:260px;}}
+
+  .spotlight-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:20px 0 84px;}
+  .spotlight-row.reverse .spotlight-media{order:2;}
+  .spotlight-media img{width:100%;height:420px;object-fit:cover;border-radius:4px;box-shadow:var(--shadow);}
+  .spotlight-text .kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px;display:block;}
+  .spotlight-text h3{font-size:28px;line-height:1.2;margin-bottom:14px;}
+  .spotlight-text>p{font-size:15.5px;color:var(--text-soft);margin-bottom:28px;}
+  .spotlight-points{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px;}
+  .spotlight-point{display:flex;gap:12px;align-items:flex-start;}
+  .spotlight-point .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px;}
+  .spotlight-point h5{font-size:15px;margin-bottom:4px;color:var(--ink);}
+  .spotlight-point p{font-size:13.5px;color:var(--text-soft);line-height:1.5;}
+  .spotlight-stat .stat-label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .spotlight-stat .stat-track{height:8px;border-radius:6px;background:var(--sand-2);overflow:hidden;}
+  .spotlight-stat .stat-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold-2),var(--gold));}
+  .spotlight-note{font-size:12px;color:var(--text-soft);margin-top:10px;font-style:italic;}
+  @media (max-width:860px){.spotlight-row,.spotlight-row.reverse{grid-template-columns:1fr;gap:28px;}.spotlight-row.reverse .spotlight-media{order:0;}.spotlight-media img{height:280px;}.spotlight-points{grid-template-columns:1fr;}}
+
   .other-stages{background:var(--sand-2);}
   .other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .other-card{position:relative;border-radius:6px;overflow:hidden;height:170px;}
@@ -274,6 +300,79 @@
     <img src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?auto=format&fit=crop&w=1600&q=80" alt="Primary students taking part in an outdoor team activity">
     <div class="gallery-cap"><h4>Teamwork, resilience and problem-solving — built in every week.</h4></div>
   </div>
+
+  <section class="life-gallery">
+    <div class="wrap">
+      <span class="kicker">Inside the Classroom</span>
+      <h2>Life at Primary, in real moments</h2>
+      <div class="life-grid">
+        <figure class="life-card">
+          <img src="images/primary-real-7.jpg" alt="Primary students working together during a maths lesson on angles">
+          <figcaption>Students collaborating during a Years 5–6 maths lesson on angles.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/primary-real-8.jpg" alt="Primary class following along during a phonics lesson with their teacher">
+          <figcaption>A guided phonics lesson, building literacy skills together.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="spotlight-row">
+        <div class="spotlight-media">
+          <img src="images/primary-real-7.jpg" alt="Primary students working together during a maths lesson on angles">
+        </div>
+        <div class="spotlight-text">
+          <span class="kicker">Certified Teaching Team</span>
+          <h3>Maths taught with clarity and confidence</h3>
+          <p>Our Primary maths lessons are led by certified teachers who break down every concept step by step, so no child moves ahead before the foundations are secure.</p>
+          <div class="spotlight-points">
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Certified Educators</h5><p>Every maths lesson is led by a fully qualified subject teacher.</p></div>
+            </div>
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Small Group Support</h5><p>Targeted small-group work keeps every child on pace.</p></div>
+            </div>
+          </div>
+          <div class="spotlight-stat">
+            <div class="stat-label"><span>Parent Satisfaction</span><span>92%</span></div>
+            <div class="stat-track"><div class="stat-fill" style="width:92%"></div></div>
+            <p class="spotlight-note">Placeholder figure — confirm against Brighton's actual survey data before publishing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotlight-row reverse">
+        <div class="spotlight-media">
+          <img src="images/primary-real-8.jpg" alt="Primary class following along during a phonics lesson with their teacher">
+        </div>
+        <div class="spotlight-text">
+          <span class="kicker">Early Literacy Foundations</span>
+          <h3>Confident readers, one lesson at a time</h3>
+          <p>Daily phonics sessions give every child the tools to read fluently and with real understanding, guided closely by teachers who track each student's progress.</p>
+          <div class="spotlight-points">
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Daily Phonics Sessions</h5><p>Structured, consistent practice built into every school day.</p></div>
+            </div>
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Progress Tracking</h5><p>Regular reading assessments so support is never a guess.</p></div>
+            </div>
+          </div>
+          <div class="spotlight-stat">
+            <div class="stat-label"><span>Reading Level Growth</span><span>88%</span></div>
+            <div class="stat-track"><div class="stat-fill" style="width:88%"></div></div>
+            <p class="spotlight-note">Placeholder figure — confirm against Brighton's actual reading assessment data before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="other-stages">
     <div class="wrap">
