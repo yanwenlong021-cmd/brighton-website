@@ -118,6 +118,32 @@
   .gallery-cap{position:absolute;left:0;right:0;bottom:0;padding:32px;z-index:1;}
   .gallery-cap h4{color:var(--white);font-size:19px;}
 
+  .spotlight-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:20px 0 84px;}
+  .spotlight-row.reverse .spotlight-media{order:2;}
+  .spotlight-media img{width:100%;height:420px;object-fit:cover;border-radius:4px;box-shadow:var(--shadow);}
+  .spotlight-text .kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px;display:block;}
+  .spotlight-text h3{font-size:28px;line-height:1.2;margin-bottom:14px;}
+  .spotlight-text>p{font-size:15.5px;color:var(--text-soft);margin-bottom:28px;}
+  .spotlight-points{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px;}
+  .spotlight-point{display:flex;gap:12px;align-items:flex-start;}
+  .spotlight-point .dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px;}
+  .spotlight-point h5{font-size:15px;margin-bottom:4px;color:var(--ink);}
+  .spotlight-point p{font-size:13.5px;color:var(--text-soft);line-height:1.5;}
+  .spotlight-stat .stat-label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .spotlight-stat .stat-track{height:8px;border-radius:6px;background:var(--sand-2);overflow:hidden;}
+  .spotlight-stat .stat-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold-2),var(--gold));}
+  .spotlight-note{font-size:12px;color:var(--text-soft);margin-top:10px;font-style:italic;}
+  @media (max-width:860px){.spotlight-row,.spotlight-row.reverse{grid-template-columns:1fr;gap:28px;}.spotlight-row.reverse .spotlight-media{order:0;}.spotlight-media img{height:280px;}.spotlight-points{grid-template-columns:1fr;}}
+
+  .life-gallery{padding:20px 0 84px;}
+  .life-gallery .kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:10px;display:block;}
+  .life-gallery h2{font-size:26px;margin-bottom:28px;}
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .life-card{border-radius:6px;overflow:hidden;box-shadow:var(--shadow);}
+  .life-card img{width:100%;height:280px;object-fit:cover;display:block;}
+  .life-card figcaption{padding:14px 4px 0;font-size:14px;color:var(--text-soft);}
+  @media (max-width:860px){.life-grid{grid-template-columns:1fr;}.life-card img{height:260px;}}
+
   .other-stages{background:var(--sand-2);}
   .other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .other-card{position:relative;border-radius:6px;overflow:hidden;height:170px;}
@@ -274,6 +300,95 @@
     <img src="https://images.unsplash.com/photo-1587323655395-b1c77a12c89a?auto=format&fit=crop&w=1600&q=80" alt="Sixth Form student working closely with a teacher">
     <div class="gallery-cap"><h4>Small class sizes mean close, one-to-one academic support right up to results day.</h4></div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <div class="spotlight-row">
+        <div class="spotlight-media">
+          <img src="https://images.unsplash.com/photo-1602052577122-f73b9710adba?auto=format&fit=crop&w=1000&q=80" alt="Science laboratory workbench with microscope and analytical equipment">
+        </div>
+        <div class="spotlight-text">
+          <span class="kicker">Science & Research</span>
+          <h3>Hands-on lab work from Year 12</h3>
+          <p>Sixth Form students in Biology, Chemistry and Physics move beyond the textbook early, using real lab equipment to design and run their own experiments as part of both A Level and IB coursework.</p>
+          <div class="spotlight-points">
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Certified Educators</h5><p>Every science lesson is led by a fully qualified subject specialist.</p></div>
+            </div>
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Exam-Ready Practice</h5><p>Regular practicals build the skills examiners look for.</p></div>
+            </div>
+          </div>
+          <div class="spotlight-stat">
+            <div class="stat-label"><span>Student & Parent Satisfaction</span><span>90%</span></div>
+            <div class="stat-track"><div class="stat-fill" style="width:90%"></div></div>
+            <p class="spotlight-note">Placeholder figure — confirm against Brighton's actual survey data before publishing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotlight-row reverse">
+        <div class="spotlight-media">
+          <img src="https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=1000&q=80" alt="Sixth Form students collaborating around a laptop">
+        </div>
+        <div class="spotlight-text">
+          <span class="kicker">University & Beyond</span>
+          <h3>Guided every step toward results day</h3>
+          <p>From subject choice through to personal statements and interview prep, our college counselling team works closely with every Sixth Former on the path to their chosen university.</p>
+          <div class="spotlight-points">
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Dedicated Counselling</h5><p>One-to-one guidance from Year 11 onward on subject and university choices.</p></div>
+            </div>
+            <div class="spotlight-point">
+              <span class="dot">→</span>
+              <div><h5>Small Study Groups</h5><p>Focused peer study sessions ahead of A Level and IB exams.</p></div>
+            </div>
+          </div>
+          <div class="spotlight-stat">
+            <div class="stat-label"><span>University Acceptance Rate</span><span>100%</span></div>
+            <div class="stat-track"><div class="stat-fill" style="width:100%"></div></div>
+            <p class="spotlight-note">Reflects Brighton's current published Class of 2026 results — confirm figure stays accurate before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="life-gallery">
+    <div class="wrap">
+      <span class="kicker">Inside Sixth Form</span>
+      <h2>Life at Sixth Form, in real moments</h2>
+      <div class="life-grid">
+        <figure class="life-card">
+          <img src="images/sixthform-real-1.jpg" alt="Colourful chemistry flasks lined up during a Sixth Form science lesson">
+          <figcaption>A Levels and IB science lessons build hands-on lab experience from Year 12.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/sixthform-real-2.jpg" alt="Rows of laboratory flasks on a workbench">
+          <figcaption>Real lab work, not just theory — a core part of Sixth Form science.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/sixthform-real-6.jpg" alt="Sixth Form football team celebrating together on the pitch">
+          <figcaption>Team sport builds the resilience and collaboration Sixth Formers carry into university.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/sixthform-real-3.jpg" alt="Sixth Form basketball players huddled with their coach">
+          <figcaption>Coached team sport is part of the wider Sixth Form co-curricular programme.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/sixthform-real-4.jpg" alt="Football players celebrating a goal together">
+          <figcaption>Wins on the pitch are celebrated as much as wins in the classroom.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/sixthform-real-5.jpg" alt="Football team celebrating together at sunset">
+          <figcaption>Sport remains a core part of Sixth Form life outside the classroom.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="other-stages">
     <div class="wrap">
