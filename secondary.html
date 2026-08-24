@@ -118,6 +118,18 @@
   .gallery-cap{position:absolute;left:0;right:0;bottom:0;padding:32px;z-index:1;}
   .gallery-cap h4{color:var(--white);font-size:19px;}
 
+  .life-gallery{padding:20px 0 84px;}
+  .life-gallery .kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:10px;display:block;}
+  .life-gallery h2{font-size:26px;margin-bottom:28px;}
+  .life-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .life-grid.four{grid-template-columns:repeat(3,1fr);}
+  .life-grid.four .life-card img{height:260px;}
+  @media (max-width:1100px){.life-grid.four{grid-template-columns:repeat(2,1fr);}}
+  .life-card{border-radius:6px;overflow:hidden;box-shadow:var(--shadow);}
+  .life-card img{width:100%;height:340px;object-fit:cover;display:block;}
+  .life-card figcaption{padding:14px 4px 0;font-size:14px;color:var(--text-soft);}
+  @media (max-width:860px){.life-grid{grid-template-columns:1fr;}.life-card img{height:280px;}}
+
   .other-stages{background:var(--sand-2);}
   .other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
   .other-card{position:relative;border-radius:6px;overflow:hidden;height:170px;}
@@ -274,6 +286,39 @@
     <img src="https://images.unsplash.com/photo-1782958995190-75701221aab4?auto=format&fit=crop&w=1600&q=80" alt="Secondary students in the school swimming pool">
     <div class="gallery-cap"><h4>Competitive sport, inter-school fixtures, and a lot of school pride.</h4></div>
   </div>
+
+  <section class="life-gallery">
+    <div class="wrap">
+      <span class="kicker">Inside Secondary</span>
+      <h2>Life at Secondary, in real moments</h2>
+      <div class="life-grid four">
+        <figure class="life-card">
+          <img src="images/secondary-real-11.jpg" alt="Secondary student painting at an easel during an art class">
+          <figcaption>Art remains a core part of the Secondary creative curriculum.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/secondary-real-12.jpg" alt="Two Secondary students reading together in the library">
+          <figcaption>Quiet library time supports independent study alongside classroom learning.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/secondary-real-13.jpg" alt="Secondary students hiking together through a forest on a school excursion">
+          <figcaption>Outdoor excursions build teamwork beyond the classroom.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/secondary-real-14.jpg" alt="Secondary students building a robotics project together">
+          <figcaption>Hands-on STEM projects give students real design and engineering practice.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/secondary-real-15.jpg" alt="Secondary students working together on a robotics build">
+          <figcaption>Collaborative robotics work brings engineering theory to life.</figcaption>
+        </figure>
+        <figure class="life-card">
+          <img src="images/secondary-real-16.jpg" alt="Secondary students assembling a robotics project in the workshop">
+          <figcaption>Design, build, test, refine — the engineering process in action.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="other-stages">
     <div class="wrap">
